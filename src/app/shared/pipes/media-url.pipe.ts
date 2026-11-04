@@ -2,8 +2,10 @@ import { Pipe, PipeTransform } from '@angular/core';
 import { environment } from '../../../environments/environment';
 
 /**
- * Converts a relative upload path (/uploads/...) to a full URL using the
- * configured mediaBase. Absolute URLs and empty values pass through unchanged.
+ * Prefixes a relative upload path (/uploads/...) with mediaBase when one is
+ * configured. Both environments leave mediaBase empty so the browser requests
+ * the file same-origin; the dev proxy and admin nginx forward /uploads.
+ * Absolute URLs and empty values pass through unchanged.
  *
  * Usage in templates:  [src]="imageUrl | mediaUrl"
  */
