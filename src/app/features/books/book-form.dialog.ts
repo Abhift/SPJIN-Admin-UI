@@ -231,8 +231,8 @@ export class BookFormDialog {
   });
 
   constructor() {
-    if (this.data?.id) {
-      this.api.books.get(this.data.id).subscribe((b) => this.logs.set(b.logs ?? []));
+    if (this.data?.logs) {
+      this.logs.set(this.data.logs);
     }
   }
 

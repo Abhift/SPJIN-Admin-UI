@@ -197,14 +197,19 @@ export class BooksListComponent {
   }
 
   private openForm(item: Book | null): void {
-    this.dialog
-      .open(BookFormDialog, { data: item, width: '680px', autoFocus: false })
-      .afterClosed()
-      .subscribe((saved) => {
-        if (saved) {
-          this.load();
-        }
+    if (item) {
+      this.api.books.get(item.id).subscribe((full) => {
+        this.dialog
+          .open(BookFormDialog, { data: full, width: '680px', autoFocus: false })
+          .afterClosed()
+          .subscribe((saved) => { if (saved) this.load(); });
       });
+    } else {
+      this.dialog
+        .open(BookFormDialog, { data: null, width: '680px', autoFocus: false })
+        .afterClosed()
+        .subscribe((saved) => { if (saved) this.load(); });
+    }
   }
 
   private setPublished(item: Book, publish: boolean): void {
